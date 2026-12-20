@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#3c2a1d"/>
+      <stop offset="100%" stop-color="#19110b"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dca5"/>
+      <stop offset="50%" stop-color="#c99b52"/>
+      <stop offset="100%" stop-color="#8b6229"/>
+    </linearGradient>
+    <radialGradient id="mRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff9d92"/>
+      <stop offset="55%" stop-color="#d63d30"/>
+      <stop offset="100%" stop-color="#6e1610"/>
+    </radialGradient>
+    <radialGradient id="mBlue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#9ad4ff"/>
+      <stop offset="55%" stop-color="#2f7ed1"/>
+      <stop offset="100%" stop-color="#123866"/>
+    </radialGradient>
+    <radialGradient id="mGreen" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#99f0c0"/>
+      <stop offset="55%" stop-color="#289e62"/>
+      <stop offset="100%" stop-color="#0f4d2c"/>
+    </radialGradient>
+    <radialGradient id="mGold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="55%" stop-color="#dfa028"/>
+      <stop offset="100%" stop-color="#784e0a"/>
+    </radialGradient>
+    <radialGradient id="mPurple" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#dfb8ff"/>
+      <stop offset="55%" stop-color="#8d50cc"/>
+      <stop offset="100%" stop-color="#411b6b"/>
+    </radialGradient>
+    <radialGradient id="mPink" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffc0dc"/>
+      <stop offset="55%" stop-color="#d95f94"/>
+      <stop offset="100%" stop-color="#6e1d44"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- 六芒星盘轮廓 -->
+  <polygon points="64,14 78,39 107,39 93,64 107,89 78,89 64,114 50,89 21,89 35,64 21,39 50,39"
+           fill="#2a1d14" stroke="url(#gold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="64,34 90,79 38,79" fill="none" stroke="rgba(223,192,138,0.28)" stroke-width="1.2"/>
+  <polygon points="64,94 90,49 38,49" fill="none" stroke="rgba(223,192,138,0.28)" stroke-width="1.2"/>
+  <!-- 琉璃弹珠 -->
+  <circle cx="64" cy="29" r="7.5" fill="url(#mBlue)"/>
+  <circle cx="93" cy="46" r="7.5" fill="url(#mGreen)"/>
+  <circle cx="93" cy="82" r="7.5" fill="url(#mPink)"/>
+  <circle cx="64" cy="99" r="7.5" fill="url(#mRed)"/>
+  <circle cx="35" cy="82" r="7.5" fill="url(#mGold)"/>
+  <circle cx="35" cy="46" r="7.5" fill="url(#mPurple)"/>
+  <!-- 中心明珠 -->
+  <circle cx="64" cy="64" r="9.5" fill="url(#mGold)" stroke="#fff4d2" stroke-width="1.2"/>
+  <ellipse cx="61" cy="60.5" rx="3.2" ry="1.8" fill="rgba(255,255,255,0.68)" transform="rotate(-25 61 60.5)"/>
+</svg>

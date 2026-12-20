@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="雅韵五子棋" />
+  <meta name="theme-color" content="#17120e" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>雅韵五子棋 · 国风博弈</title>
+
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 远山水墨与竹影氛围背景层 -->
+  <div class="ink-backdrop" aria-hidden="true">
+    <svg class="ink-mountains" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#382c22" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2b2119" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.05" />
+        </linearGradient>
+      </defs>
+      <path d="M0,340 Q180,210 370,290 T760,240 T1150,280 T1440,210 L1440,540 L0,540 Z" fill="url(#mtn1)" />
+      <path d="M0,410 Q240,290 480,360 T980,310 T1440,350 L1440,540 L0,540 Z" fill="url(#mtn2)" />
+    </svg>
+    <svg class="ink-bamboo" viewBox="0 0 260 360" aria-hidden="true">
+      <g fill="#d9be91" fill-opacity="0.045">
+        <path d="M235,0 C225,110 212,220 198,360 L205,360 C218,220 231,110 242,0 Z" />
+        <path d="M222,78 C188,68 156,74 132,92 C162,92 192,89 222,78 Z" />
+        <path d="M218,92 C186,104 162,122 145,146 C174,132 198,114 218,92 Z" />
+        <path d="M210,168 C172,158 140,166 114,186 C146,184 178,179 210,168 Z" />
+        <path d="M206,182 C178,198 156,218 142,244 C168,226 190,206 206,182 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 主应用布局容器 -->
+  <main id="appRoot" class="app-shell">
+    <!-- 顶部品牌与快捷工具栏 -->
+    <header class="brand-bar">
+      <div class="brand-identity">
+        <a href="../" class="home-hall-btn" title="返回雅韵博弈馆主页" aria-label="返回主页大厅">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>大厅</span>
+        </a>
+        <span class="seal-stamp" aria-hidden="true">弈</span>
+        <div class="brand-titles">
+          <h1 class="brand-name">雅韵五子棋</h1>
+          <p id="modeSummaryText" class="brand-subtitle">人机博弈 · 炉火纯青</p>
+        </div>
+      </div>
+
+      <div class="quick-toggles">
+        <button id="btnOpenFamily" class="icon-pill" type="button" title="家庭荣耀战绩榜与历史棋谱匣" aria-label="战绩与棋谱">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
+            <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
+          </svg>
+          <span>战绩</span>
+        </button>
+        <button id="btnToggleSfx" class="icon-pill active" type="button" title="落子音效开关" aria-label="落子音效">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="wave-line" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path class="wave-line" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span>音效</span>
+        </button>
+        <button id="btnToggleBgm" class="icon-pill" type="button" title="古风雅乐开关" aria-label="古风雅乐">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span>雅乐</span>
+        </button>
+        <button id="btnOpenSettings" class="icon-pill" type="button" title="偏好设置" aria-label="设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 上方/对家席位卡 -->
+    <section id="cardTopPlayer" class="player-card top-seat" aria-label="对家信息">
+      <div class="seat-left">
+        <div id="topStoneBadge" class="stone-emblem white clickable-stone" title="点击更换棋具材质"></div>
+        <div class="seat-meta">
+          <div class="seat-title-row">
+            <span id="topPlayerName" class="seat-name">电脑 · 炉火纯青</span>
+            <span id="topScoreBadge" class="score-tag">0 胜</span>
+          </div>
+          <div id="topStatusText" class="seat-status">静候开局</div>
+        </div>
+      </div>
+      <div class="seat-right">
+        <button id="btnPuzzlePrev" class="mini-seat-btn hidden" type="button">上一关</button>
+        <button id="btnPuzzleNext" class="mini-seat-btn hidden" type="button">下一关</button>
+        <button id="btnCopyRoomCode" class="mini-seat-btn hidden" type="button">邀请码</button>
+        <button id="btnTopUndo" class="mini-seat-btn hidden" type="button">悔棋</button>
+        <div id="topClock" class="seat-clock">00:00</div>
+      </div>
+    </section>
+
+    <!-- 核心棋盘舞台 -->
+    <section class="board-stage" aria-label="五子棋盘">
+      <div id="boardFrameWrap" class="board-pedestal">
+        <canvas id="gomokuCanvas"></canvas>
+        <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 下方/本家席位卡 -->
+    <section id="cardBottomPlayer" class="player-card bottom-seat active-turn" aria-label="本家信息">
+      <div class="seat-left">
+        <div id="bottomStoneBadge" class="stone-emblem black clickable-stone" title="点击更换棋具材质"></div>
+        <div class="seat-meta">
+          <div class="seat-title-row">
+            <span id="bottomPlayerName" class="seat-name clickable-profile" title="点击查看家庭棋手档案">雅弈主人</span>
+            <span id="bottomRankBadge" class="rank-seal-tag">九品</span>
+            <span id="bottomScoreBadge" class="score-tag">0 胜</span>
+          </div>
+          <div id="bottomStatusText" class="seat-status">执先 · 请落子</div>
+        </div>
+      </div>
+      <div class="seat-right">
+        <span id="moveCountBadge" class="move-counter">第 0 手</span>
+        <div id="bottomClock" class="seat-clock">00:00</div>
+      </div>
+    </section>
+
+    <!-- 底部人体工学操控栏 -->
+    <footer class="control-dock">
+      <div id="liveControls" class="action-bar">
+        <button id="btnNewGameModal" class="action-btn primary-cinnabar" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>模式</span>
+        </button>
+
+        <button id="btnQuickRestart" class="action-btn" type="button" title="重新开始本局或本关">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span id="quickRestartLabel">重开</span>
+        </button>
+
+        <button id="btnUndo" class="action-btn" type="button" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M9 14L4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg>
+          <span>悔棋</span>
+        </button>
+
+        <button id="btnHint" class="action-btn" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M9 18h6M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4 12.75c.64.55 1 1.33 1 2.18V18h6v-1.07c0-.85.36-1.63 1-2.18A7 7 0 0 0 12 2z" />
+          </svg>
+          <span>支招</span>
+        </button>
+
+        <button id="btnStoneStyle" class="action-btn" type="button" title="切换四款棋盘案几材质与双方水晶棋子">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+            <polygon points="12 2 22 9 18 21 6 21 2 9 12 2" />
+            <path d="M2 9h20M12 2l4 7-4 12M12 2L8 9l4 12" />
+          </svg>
+          <span>棋具</span>
+        </button>
+
+        <button id="btnConfirmMode" class="action-btn toggle-chip" type="button" title="开启后首次点击瞄准，再次点击落子">
+          <span class="dot-indicator"></span>
+          <span>防误触</span>
+        </button>
+
+        <button id="btnFaceToFace" class="action-btn toggle-chip hidden" type="button" title="双人平放iPad面对面对弈视角">
+          <span class="dot-indicator"></span>
+          <span>对坐</span>
+        </button>
+      </div>
+
+      <!-- 复盘赏析控制条 -->
+      <div id="replayControls" class="replay-bar hidden">
+        <button id="btnReplayFirst" class="replay-btn" type="button" aria-label="第一手">|&lt;</button>
+        <button id="btnReplayPrev" class="replay-btn" type="button" aria-label="上一手">&lt; 上一手</button>
+        <span id="replayStepLabel" class="replay-progress">0 / 0</span>
+        <button id="btnReplayNext" class="replay-btn" type="button" aria-label="下一手">下一手 &gt;</button>
+        <button id="btnReplayLast" class="replay-btn" type="button" aria-label="最后一手">&gt;|</button>
+        <button id="btnReplayExit" class="action-btn primary-cinnabar compact" type="button">返回对局</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 弹窗 1：开局设席（四大模式与联机/残局入口） ==================== -->
+  <div id="modalNewGame" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newGameTitle">
+    <div class="modal-scroll-card wide-modal">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header">
+        <span class="seal-mini">雅集</span>
+        <h2 id="newGameTitle">模式与设席</h2>
+        <button id="btnCloseNewGame" class="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 四大对弈模式 -->
+        <div class="form-group">
+          <label class="group-label">选择玩法模式</label>
+          <div class="segmented-grid cols-4-responsive" id="segMode">
+            <button type="button" class="seg-option active" data-value="pve">
+              <strong>人机博弈</strong>
+              <small>晋升九品至一品</small>
+            </button>
+            <button type="button" class="seg-option" data-value="pvp">
+              <strong>同屏对战</strong>
+              <small>同台 iPad 双人</small>
+            </button>
+            <button type="button" class="seg-option" data-value="online">
+              <strong>局域网联机</strong>
+              <small>跨设备房间对弈</small>
+            </button>
+            <button type="button" class="seg-option" data-value="puzzle">
+              <strong>残局闯关</strong>
+              <small>20 关经典杀题</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 面板 A：人机博弈设置 -->
+        <div id="pveOptionsWrap">
+          <div class="form-group">
+            <label class="group-label">出战家庭成员（记录段位积分）</label>
+            <div class="profile-picker-row">
+              <select id="selPveProfile" class="wood-select"></select>
+              <button id="btnManageProfilesFromNew" class="ghost-wood-btn mini-btn" type="button">家庭榜</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">电脑棋力</label>
+            <div class="segmented-grid cols-4" id="segDifficulty">
+              <button type="button" class="seg-option" data-value="easy">
+                <strong>入门</strong>
+                <small>+15 积分</small>
+              </button>
+              <button type="button" class="seg-option" data-value="medium">
+                <strong>进阶</strong>
+                <small>+30 积分</small>
+              </button>
+              <button type="button" class="seg-option active" data-value="hard">
+                <strong>高手</strong>
+                <small>+55 积分</small>
+              </button>
+              <button type="button" class="seg-option" data-value="master">
+                <strong>大师</strong>
+                <small>+90 积分</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">先后手选择</label>
+            <div class="segmented-grid cols-3" id="segPlayerColor">
+              <button type="button" class="seg-option active" data-value="1"><strong>执先手</strong></button>
+              <button type="button" class="seg-option" data-value="2"><strong>执后手</strong></button>
+              <button type="button" class="seg-option" data-value="random"><strong>猜先随机</strong></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 B：同屏双人设置 -->
+        <div id="pvpOptionsWrap" class="hidden">
+          <div class="form-group">
+            <label class="group-label">双方出战成员（自动记录家庭对战成绩）</label>
+            <div class="dual-profile-row">
+              <div class="dual-col">
+                <span class="sub-caption">先手方</span>
+                <select id="selPvpBlackProfile" class="wood-select"></select>
+              </div>
+              <span class="vs-divider">VS</span>
+              <div class="dual-col">
+                <span class="sub-caption">后手方</span>
+                <select id="selPvpWhiteProfile" class="wood-select"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">iPad 摆放视角</label>
+            <div class="segmented-grid cols-2" id="segTabletop">
+              <button type="button" class="seg-option active" data-value="normal">
+                <strong>并坐同侧</strong>
+                <small>两人并排轮流落子</small>
+              </button>
+              <button type="button" class="seg-option" data-value="face">
+                <strong>茶案对坐</strong>
+                <small>平放桌面，对家信息倒置</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 C：局域网跨设备联机大厅 -->
+        <div id="onlineOptionsWrap" class="hidden">
+          <div class="form-group">
+            <label class="group-label">我的出战身份</label>
+            <select id="selOnlineProfile" class="wood-select"></select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-action">
+              <label class="group-label no-margin">当前家庭局域网活跃棋局（点击即入席）</label>
+              <button id="btnRefreshRooms" class="text-link-btn" type="button">刷新列表</button>
+            </div>
+            <div id="activeRoomsList" class="rooms-list-box">
+              <div class="empty-hint">正在搜索局域网房间...</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">或输入 4 位房间号加入 / 旁观</label>
+            <div class="room-join-row">
+              <input id="inpRoomCode" class="wood-input" type="text" inputmode="numeric" maxlength="4" placeholder="例如 8264" />
+              <button id="btnJoinRoomByCode" class="ghost-wood-btn compact-w" type="button">加入房间</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 D：20 关经典残局闯关选择 -->
+        <div id="puzzleOptionsWrap" class="hidden">
+          <div class="form-group">
+            <div class="label-with-action">
+              <label class="group-label no-margin">精选 20 关连珠残局杀题（首通奖励 +25 段位积分）</label>
+              <span id="puzzleProgressSummary" class="gold-small-tag">已破 0 / 20 关</span>
+            </div>
+            <div id="puzzleGridContainer" class="puzzle-select-grid"></div>
+          </div>
+        </div>
+
+        <!-- 公共规则与棋具摘要（人机/同屏/创建联机时可见） -->
+        <div id="commonRulesWrap">
+          <div class="form-group">
+            <label class="group-label">连珠规则</label>
+            <div class="segmented-grid cols-2" id="segForbidden">
+              <button type="button" class="seg-option active" data-value="false">
+                <strong>标准无禁手</strong>
+                <small>双方成五即胜，老少咸宜</small>
+              </button>
+              <button type="button" class="seg-option" data-value="true">
+                <strong>专业先手禁手</strong>
+                <small>先手禁三三、四四、长连</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group no-bottom">
+            <div id="btnNewGamePickStones" class="stone-summary-bar" role="button" tabindex="0">
+              <div class="stone-pair-preview">
+                <span id="summaryBlackPreview" class="mini-stone-icon"></span>
+                <span id="summaryWhitePreview" class="mini-stone-icon overlap"></span>
+                <span id="summaryStoneText" class="stone-summary-label">金丝榧木 · 浅绿水晶 vs 白色水晶</span>
+              </div>
+              <span class="stone-summary-link">更换棋具 &gt;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="newGameFooter" class="modal-footer">
+        <button id="btnStartConfiguredGame" class="cta-cinnabar-btn" type="button">执子开局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 2：棋具雅玩（四款棋盘案几 + 14款全自由水晶/云子） ==================== -->
+  <div id="modalStones" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stonesModalTitle">
+    <div class="modal-scroll-card stones-picker-card">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header">
+        <span class="seal-mini">器美学</span>
+        <h2 id="stonesModalTitle">棋盘与晶石选材</h2>
+        <button id="btnCloseStones" class="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="group-label">一、棋盘案几材质（4 款意境）</label>
+          <div id="boardThemesGrid" class="board-theme-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label">二、名家雅韵套组（棋盘 + 双晶石一键搭配）</label>
+          <div id="presetPairsGrid" class="preset-pair-grid"></div>
+        </div>
+
+        <div class="form-group no-bottom">
+          <label class="group-label">三、双方自由选子（双方可任选任意彩晶/白晶/云子，自动防撞色）</label>
+          <div class="side-edit-tabs">
+            <button id="tabPickBlackSide" type="button" class="side-tab-btn active">
+              <span id="tabBlackIcon" class="mini-stone-icon"></span>
+              <div class="side-tab-text">
+                <small>正在选配 · 先手方</small>
+                <strong id="tabBlackName">浅绿水晶</strong>
+              </div>
+            </button>
+            <button id="tabPickWhiteSide" type="button" class="side-tab-btn">
+              <span id="tabWhiteIcon" class="mini-stone-icon"></span>
+              <div class="side-tab-text">
+                <small>点击切换 · 后手方</small>
+                <strong id="tabWhiteName">白色水晶</strong>
+              </div>
+            </button>
+          </div>
+          <div id="universalStonesGrid" class="stone-swatch-grid"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnDoneStones" class="cta-cinnabar-btn" type="button">选定棋具</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 3：家庭荣耀战绩榜 & 历史棋谱匣 ==================== -->
+  <div id="modalFamily" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="familyModalTitle">
+    <div class="modal-scroll-card wide-modal">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header">
+        <span class="seal-mini">荣耀</span>
+        <h2 id="familyModalTitle">家庭战绩与棋谱匣</h2>
+        <button id="btnCloseFamily" class="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="segmented-grid cols-2" id="segFamilyTab" style="margin-bottom: 14px;">
+          <button type="button" class="seg-option active" data-value="ranks">
+            <strong>家庭棋手段位榜</strong>
+          </button>
+          <button type="button" class="seg-option" data-value="replays">
+            <strong>历史棋谱匣（回放）</strong>
+          </button>
+        </div>
+
+        <!-- 页签 1：家庭成员段位与战绩 -->
+        <div id="familyRanksPanel">
+          <div class="add-profile-bar">
+            <input id="inpNewProfileName" class="wood-input" type="text" maxlength="12" placeholder="输入家人称呼（如：爸爸、妈妈、宝贝）" />
+            <button id="btnAddProfile" class="ghost-wood-btn compact-w" type="button">+ 新增成员</button>
+          </div>
+          <div class="quick-family-tags">
+            <span>快捷添加：</span>
+            <button type="button" class="chip-tag" data-quick-name="爸爸">爸爸</button>
+            <button type="button" class="chip-tag" data-quick-name="妈妈">妈妈</button>
+            <button type="button" class="chip-tag" data-quick-name="宝贝">宝贝</button>
+            <button type="button" class="chip-tag" data-quick-name="爷爷">爷爷</button>
+            <button type="button" class="chip-tag" data-quick-name="奶奶">奶奶</button>
+          </div>
+          <div id="familyLeaderboardList" class="leaderboard-list"></div>
+        </div>
+
+        <!-- 页签 2：最近保存的历史对局棋谱 -->
+        <div id="familyReplaysPanel" class="hidden">
+          <div id="savedReplaysList" class="replays-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnDoneFamily" class="cta-cinnabar-btn" type="button">返回棋局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 4：雅集偏好设置 ==================== -->
+  <div id="modalSettings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-scroll-card compact-card">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header">
+        <span class="seal-mini">器用</span>
+        <h2 id="settingsTitle">雅集偏好设置</h2>
+        <button id="btnCloseSettings" class="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-body settings-list">
+        <div class="setting-group-card">
+          <label class="switch-row plain">
+            <div>
+              <div class="switch-title">榧木晶石落子音效</div>
+              <div class="switch-desc">物理建模落子声、杀棋琴音与胜局礼乐</div>
+            </div>
+            <input type="checkbox" id="chkSfx" checked />
+            <span class="switch-slider"></span>
+          </label>
+          <div class="slider-row">
+            <span>音效音量</span>
+            <input type="range" id="rngSfxVolume" min="0" max="100" value="90" />
+            <span id="lblSfxVolume" class="vol-num">90%</span>
+          </div>
+        </div>
+
+        <div class="setting-group-card">
+          <label class="switch-row plain">
+            <div>
+              <div class="switch-title">古风四境背景雅乐</div>
+              <div class="switch-desc">营造宁静雅致的书斋茶庭对弈意境</div>
+            </div>
+            <input type="checkbox" id="chkBgm" />
+            <span class="switch-slider"></span>
+          </label>
+          <div id="bgmTracksSelector" class="segmented-grid cols-4" style="margin-top: 8px;">
+            <button type="button" class="seg-option compact-seg active" data-value="guzheng_garden"><strong>茶庭筝韵</strong></button>
+            <button type="button" class="seg-option compact-seg" data-value="guqin_meditation"><strong>幽谷琴思</strong></button>
+            <button type="button" class="seg-option compact-seg" data-value="bamboo_chimes"><strong>竹林风铃</strong></button>
+            <button type="button" class="seg-option compact-seg" data-value="rain_banana"><strong>雨打芭蕉</strong></button>
+          </div>
+          <div class="slider-row">
+            <span>雅乐音量</span>
+            <input type="range" id="rngBgmVolume" min="0" max="100" value="50" />
+            <span id="lblBgmVolume" class="vol-num">50%</span>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">指尖悬浮 2 倍放大镜</div>
+            <div class="switch-desc">手指按住棋盘滑动时浮现局部放大瞄准镜，零遮挡精准落子</div>
+          </div>
+          <input type="checkbox" id="chkMagnifier" checked />
+          <span class="switch-slider"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">新手杀棋预警提示</div>
+            <div class="switch-desc">当对手形成冲四或活三威胁时，自动高亮提示防守要津</div>
+          </div>
+          <input type="checkbox" id="chkThreatWarn" checked />
+          <span class="switch-slider"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">防误触二次确认</div>
+            <div class="switch-desc">首次点选瞄准锁定，再次点击同一位置落子</div>
+          </div>
+          <input type="checkbox" id="chkConfirmTouch" />
+          <span class="switch-slider"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">显示落子手数序号</div>
+            <div class="switch-desc">在每颗棋子上标示落子顺序数字</div>
+          </div>
+          <input type="checkbox" id="chkMoveNumbers" />
+          <span class="switch-slider"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">显示棋盘边缘坐标</div>
+            <div class="switch-desc">在盘边显示 A-O 与 1-15 坐标刻度</div>
+          </div>
+          <input type="checkbox" id="chkCoordinates" checked />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnDoneSettings" class="cta-cinnabar-btn" type="button">完成设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 5：胜负终局与段位晋升雅卷 ==================== -->
+  <div id="modalResult" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-scroll-card result-card">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="result-emblem-wrap">
+        <div id="resultWinnerStone" class="result-stone black"></div>
+        <span id="resultSealStamp" class="result-seal">妙手连珠</span>
+      </div>
+
+      <h2 id="resultTitle" class="result-headline">先手胜出</h2>
+      <p id="resultSubtitle" class="result-detail">第 29 手五子连珠定乾坤</p>
+      <div id="resultXpReward" class="xp-reward-pill hidden">+55 段位积分</div>
+
+      <div class="result-actions">
+        <button id="btnResultRematch" class="cta-cinnabar-btn" type="button">再来一局</button>
+        <button id="btnResultNextPuzzle" class="cta-cinnabar-btn hidden" type="button">挑战下一关</button>
+        <div class="result-sub-actions">
+          <button id="btnResultReplay" class="ghost-wood-btn" type="button">复盘赏析</button>
+          <button id="btnResultChangeMode" class="ghost-wood-btn" type="button">切换模式</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ai-worker.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

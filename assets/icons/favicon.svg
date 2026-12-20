@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b778"/>
+      <stop offset="50%" stop-color="#cfa060"/>
+      <stop offset="100%" stop-color="#b38243"/>
+    </linearGradient>
+    <radialGradient id="blackStone" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#4d5856"/>
+      <stop offset="28%" stop-color="#1d2423"/>
+      <stop offset="82%" stop-color="#0b0e0e"/>
+      <stop offset="100%" stop-color="#16382e"/>
+    </radialGradient>
+    <radialGradient id="whiteStone" cx="34%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#f5efe2"/>
+      <stop offset="85%" stop-color="#dcd2be"/>
+      <stop offset="100%" stop-color="#c6baa3"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#2a1808" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#3a2314"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="url(#wood)" stroke="#6c4524" stroke-width="6"/>
+  <g stroke="#4a2f18" stroke-width="5" stroke-opacity="0.72">
+    <line x1="128" y1="48" x2="128" y2="464"/>
+    <line x1="256" y1="48" x2="256" y2="464"/>
+    <line x1="384" y1="48" x2="384" y2="464"/>
+    <line x1="48" y1="128" x2="464" y2="128"/>
+    <line x1="48" y1="256" x2="464" y2="256"/>
+    <line x1="48" y1="384" x2="464" y2="384"/>
+  </g>
+  <circle cx="256" cy="256" r="10" fill="#4a2f18"/>
+  <g filter="url(#shadow)">
+    <circle cx="152" cy="152" r="76" fill="url(#blackStone)"/>
+    <circle cx="360" cy="152" r="76" fill="url(#whiteStone)"/>
+    <circle cx="256" cy="272" r="78" fill="url(#blackStone)"/>
+    <circle cx="152" cy="376" r="76" fill="url(#whiteStone)"/>
+    <circle cx="364" cy="372" r="76" fill="url(#blackStone)"/>
+  </g>
+  <circle cx="256" cy="272" r="11" fill="#c93b2b"/>
+</svg>

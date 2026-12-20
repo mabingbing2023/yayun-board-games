@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="雅韵棋馆" />
+  <meta name="theme-color" content="#17120e" />
+  <title>雅韵博弈馆 · 国风家庭棋牌大厅</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="portal/portal.css" />
+</head>
+<body>
+  <div class="ink-backdrop" aria-hidden="true">
+    <svg class="ink-mountains" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#382c22" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2b2119" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.05" />
+        </linearGradient>
+      </defs>
+      <path d="M0,340 Q180,210 370,290 T760,240 T1150,280 T1440,210 L1440,540 L0,540 Z" fill="url(#mtn1)" />
+      <path d="M0,410 Q240,290 480,360 T980,310 T1440,350 L1440,540 L0,540 Z" fill="url(#mtn2)" />
+    </svg>
+    <svg class="ink-bamboo" viewBox="0 0 260 360" aria-hidden="true">
+      <g fill="#d9be91" fill-opacity="0.045">
+        <path d="M235,0 C225,110 212,220 198,360 L205,360 C218,220 231,110 242,0 Z" />
+        <path d="M222,78 C188,68 156,74 132,92 C162,92 192,89 222,78 Z" />
+        <path d="M218,92 C186,104 162,122 145,146 C174,132 198,114 218,92 Z" />
+        <path d="M210,168 C172,158 140,166 114,186 C146,184 178,179 210,168 Z" />
+        <path d="M206,182 C178,198 156,218 142,244 C168,226 190,206 206,182 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="portal-shell">
+    <header class="hall-header">
+      <div class="hall-brand">
+        <span class="seal-stamp" aria-hidden="true">雅</span>
+        <div>
+          <h1 class="hall-title">雅韵博弈馆</h1>
+          <p class="hall-subtitle">新中式国风家庭棋牌大厅 · 局域网自包含 · iPad 触控优化</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-pill">
+          <span id="serverDot" class="status-dot"></span>
+          <span id="serverStatusText">正在连接...</span>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="精选雅戏">
+      <div class="section-head">
+        <h2 class="section-title">精选雅戏</h2>
+        <span class="section-meta">点击任意棋馆即刻开局，战绩与段位跨游戏互通</span>
+      </div>
+
+      <div class="games-grid">
+        <a class="game-card" href="gomoku/">
+          <div class="card-corner tl"></div>
+          <div class="card-corner br"></div>
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon-wrap">
+                <img src="assets/icons/icon-192.png" alt="雅韵五子棋" />
+              </div>
+              <div class="game-meta-col">
+                <span class="game-badge">经典连珠</span>
+                <h3 class="game-name">雅韵五子棋</h3>
+              </div>
+            </div>
+            <p class="game-desc">金丝榧木与十四款天然彩晶云子，支持标准无禁手与专业先手禁手、2 倍指尖放大镜与新手杀棋预警。</p>
+            <div class="game-tags">
+              <span class="game-tag">四档 AI</span>
+              <span class="game-tag">茶案对坐</span>
+              <span class="game-tag">局域网联机</span>
+              <span class="game-tag">20 关残局</span>
+            </div>
+          </div>
+          <div class="game-enter-row">
+            <span id="gomokuStatText" class="game-stat-text">20 关残局 · 棋谱回放</span>
+            <span class="enter-btn">入席对弈 &gt;</span>
+          </div>
+        </a>
+
+        <a class="game-card" href="xiangqi/">
+          <div class="card-corner tl"></div>
+          <div class="card-corner br"></div>
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon-wrap">
+                <img src="assets/icons/xiangqi-512.png" alt="雅韵中国象棋" />
+              </div>
+              <div class="game-meta-col">
+                <span class="game-badge">楚河汉界</span>
+                <h3 class="game-name">雅韵中国象棋</h3>
+              </div>
+            </div>
+            <p class="game-desc">正统 10×9 棋规含将死/困毙/白脸将判定，4 款案几与 13 款彩晶阴刻棋子自由搭配，古谱开局库强力 AI 与将军红光预警。</p>
+            <div class="game-tags">
+              <span class="game-tag">13 款彩晶棋子</span>
+              <span class="game-tag">四档 AI</span>
+              <span class="game-tag">局域网联机</span>
+              <span class="game-tag">12 关杀法</span>
+            </div>
+          </div>
+          <div class="game-enter-row">
+            <span id="xiangqiStatText" class="game-stat-text">12 关古谱杀法 · 棋谱回放</span>
+            <span class="enter-btn">入席对弈 &gt;</span>
+          </div>
+        </a>
+
+        <a class="game-card" href="ludo/">
+          <div class="card-corner tl"></div>
+          <div class="card-corner br"></div>
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon-wrap">
+                <img src="assets/icons/ludo-icon.svg" alt="雅韵飞行棋" />
+              </div>
+              <div class="game-meta-col">
+                <span class="game-badge">云端竞渡</span>
+                <h3 class="game-name">雅韵飞行棋</h3>
+              </div>
+            </div>
+            <p class="game-desc">经典中式四色航道与十款琉璃战机，支持 2–4 人本地同屏与局域网跨设备联机、同色跳跃、超级飞跃撞机、叠机护航与 5/6 点轻快起飞。</p>
+            <div class="game-tags">
+              <span class="game-tag">2–4 人同乐</span>
+              <span class="game-tag">局域网联机</span>
+              <span class="game-tag">10 款棋子</span>
+              <span class="game-tag">智能 AI</span>
+            </div>
+          </div>
+          <div class="game-enter-row">
+            <span class="game-stat-text">家庭亲子必玩 · 段位互通</span>
+            <span class="enter-btn">起飞竞渡 &gt;</span>
+          </div>
+        </a>
+
+        <a class="game-card" href="checkers/">
+          <div class="card-corner tl"></div>
+          <div class="card-corner br"></div>
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon-wrap">
+                <img src="assets/icons/checkers-icon.svg" alt="雅韵跳棋" />
+              </div>
+              <div class="game-meta-col">
+                <span class="game-badge">六星连珠</span>
+                <h3 class="game-name">雅韵跳棋</h3>
+              </div>
+            </div>
+            <p class="game-desc">标准 121 孔紫檀六角星盘与 8 款猫眼琉璃弹珠，支持 2–6 人同屏或局域网联机、搭桥连跳与中式长跳飞跃。</p>
+            <div class="game-tags">
+              <span class="game-tag">2–6 人对弈</span>
+              <span class="game-tag">局域网联机</span>
+              <span class="game-tag">中式长跳</span>
+              <span class="game-tag">8 款弹珠</span>
+            </div>
+          </div>
+          <div class="game-enter-row">
+            <span class="game-stat-text">全龄益智经典 · 段位互通</span>
+            <span class="enter-btn">入盘连跳 &gt;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2 class="panel-title">家庭荣耀段位榜</h2>
+          <span class="section-meta">跨游戏积分累计</span>
+        </div>
+        <div class="add-profile-row">
+          <input id="inpNewName" class="wood-input" type="text" maxlength="12" placeholder="新增家庭成员（如：爸爸、妈妈、宝贝）" />
+          <button id="btnAddMember" class="mini-btn" type="button">+ 新增</button>
+        </div>
+        <div id="leaderboardList" class="list-stack">
+          <div class="empty-hint">正在加载家庭档案...</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2 class="panel-title">局域网活跃房间</h2>
+          <button id="btnRefreshRooms" class="mini-btn" type="button">刷新</button>
+        </div>
+        <div id="roomsList" class="list-stack">
+          <div class="empty-hint">正在搜索活跃房间...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2 class="panel-title">近期家庭棋谱匣</h2>
+        <span class="section-meta">自动收录最近对局</span>
+      </div>
+      <div id="replaysList" class="list-stack">
+        <div class="empty-hint">暂无历史棋谱记录。</div>
+      </div>
+    </section>
+
+    <footer class="hall-footer">
+      雅韵博弈馆 · 零外部依赖本地自包含部署 · 可通过 Safari「添加到主屏幕」获得全屏 App 体验
+    </footer>
+  </main>
+
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+  <script src="portal/portal.js"></script>
+</body>
+</html>

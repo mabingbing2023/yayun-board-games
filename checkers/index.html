@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="雅韵跳棋" />
+  <meta name="theme-color" content="#17120e" />
+  <title>雅韵跳棋 · 六星连珠</title>
+
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/checkers-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ink-backdrop" aria-hidden="true">
+    <svg class="ink-mountains" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#382c22" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2b2119" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#15100c" stop-opacity="0.05" />
+        </linearGradient>
+      </defs>
+      <path d="M0,340 Q180,210 370,290 T760,240 T1150,280 T1440,210 L1440,540 L0,540 Z" fill="url(#mtn1)" />
+      <path d="M0,410 Q240,290 480,360 T980,310 T1440,350 L1440,540 L0,540 Z" fill="url(#mtn2)" />
+    </svg>
+  </div>
+
+  <main class="app-shell">
+    <header class="brand-bar">
+      <div class="brand-identity">
+        <a href="../" class="home-hall-btn" title="返回雅韵博弈馆主页">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>大厅</span>
+        </a>
+        <span class="seal-stamp" aria-hidden="true">跳</span>
+        <div class="brand-titles">
+          <h1 class="brand-name">雅韵跳棋</h1>
+          <p id="modeSummaryText" class="brand-subtitle">双人对弈 · 标准短跳</p>
+        </div>
+      </div>
+
+      <div class="quick-toggles">
+        <button id="btnOpenPieces" class="icon-pill" type="button" title="弹珠样式画廊" aria-label="弹珠样式">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 9.5c1.5-2 4.5-2.5 7-1" />
+            <circle cx="9.5" cy="9" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+          <span>弹珠</span>
+        </button>
+        <button id="btnRules" class="icon-pill" type="button" title="中国跳棋规则" aria-label="规则">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.3 2.1-2.3 3.6" />
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span>规则</span>
+        </button>
+        <button id="btnToggleSfx" class="icon-pill active" type="button" title="音效开关" aria-label="音效">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="wave-line" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path class="wave-line" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span>音效</span>
+        </button>
+        <button id="btnToggleBgm" class="icon-pill" type="button" title="雅乐开关" aria-label="雅乐">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span>雅乐</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="board-stage" aria-label="中国跳棋六角星盘">
+      <div class="board-pedestal">
+        <canvas id="checkersCanvas"></canvas>
+        <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="players-area" aria-label="阵营与联机状态">
+      <div id="onlineRoomBar" class="online-room-bar hidden">
+        <div class="room-bar-info">
+          <span id="onlineRoomBadge" class="room-code-badge">房间 #0000</span>
+          <span id="onlineRoleText" class="room-role-text">等待入席</span>
+        </div>
+        <div class="room-bar-actions">
+          <button id="btnCopyRoomCode" class="mini-room-btn" type="button">复制房号</button>
+          <button id="btnHostStartHuman" class="mini-room-btn primary hidden" type="button">直接开局</button>
+          <button id="btnHostStartAi" class="mini-room-btn primary hidden" type="button">补位AI开局</button>
+          <button id="btnLeaveRoom" class="mini-room-btn" type="button">退房</button>
+        </div>
+      </div>
+      <div class="players-grid" id="playersHudGrid"></div>
+    </section>
+
+    <section class="action-dock">
+      <div class="turn-status-col">
+        <div class="turn-badge-row">
+          <span id="turnColorDot" class="color-dot"></span>
+          <strong id="turnPlayerLabel">朱砂红</strong>
+          <span id="turnStepCount" class="step-badge">第 0 步</span>
+        </div>
+        <div id="turnPromptText" class="turn-prompt">请点击己方弹珠选择落点</div>
+      </div>
+
+      <div class="dock-actions">
+        <button id="btnUndo" class="action-btn" type="button">悔棋</button>
+        <button id="btnOpenSetup" class="action-btn primary-cinnabar" type="button">设席</button>
+        <button id="btnQuickRestart" class="action-btn" type="button">重开</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 弹窗 1：设席与局域网联机 -->
+  <div id="modalSetup" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-scroll-card">
+      <div class="modal-header">
+        <span class="seal-mini">设席</span>
+        <h2>阵营与联机设置</h2>
+        <button id="btnCloseSetup" class="modal-close" type="button">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">对战方式</label>
+        <div class="segmented-grid cols-2" id="segGameMode">
+          <button type="button" class="seg-option active" data-value="local"><strong>本地同屏 / 人机</strong><small>单台设备 2–6 人</small></button>
+          <button type="button" class="seg-option" data-value="online"><strong>局域网联机</strong><small>多台设备房号对战</small></button>
+        </div>
+      </div>
+
+      <div id="localSetupWrap">
+        <div class="form-group">
+          <label class="group-label">经典开局人数</label>
+          <div class="segmented-grid cols-4" id="segPresetMode">
+            <button type="button" class="seg-option active" data-value="2p"><strong>双人对弈</strong><small>1人+1AI</small></button>
+            <button type="button" class="seg-option" data-value="3p"><strong>三国鼎立</strong><small>1人+2AI</small></button>
+            <button type="button" class="seg-option" data-value="4p"><strong>四方逐鹿</strong><small>2人+2AI</small></button>
+            <button type="button" class="seg-option" data-value="6p"><strong>六国合纵</strong><small>1人+5AI</small></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label">六方阵营明细（至少开启 2 方）</label>
+          <div id="seatConfigList" class="seat-config-list"></div>
+        </div>
+      </div>
+
+      <div id="onlineSetupWrap" class="hidden">
+        <div class="form-group">
+          <label class="group-label">我的出战身份</label>
+          <select id="selOnlineProfile" class="wood-select full-w"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label">联机房型规模（创建房间时生效）</label>
+          <div class="segmented-grid cols-4" id="segOnlinePreset">
+            <button type="button" class="seg-option active" data-value="2p"><strong>2 人局</strong></button>
+            <button type="button" class="seg-option" data-value="3p"><strong>3 人局</strong></button>
+            <button type="button" class="seg-option" data-value="4p"><strong>4 人局</strong></button>
+            <button type="button" class="seg-option" data-value="6p"><strong>6 人局</strong></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-with-action">
+            <label class="group-label no-margin">局域网活跃跳棋房间（点击入席）</label>
+            <button id="btnRefreshRooms" class="text-link-btn" type="button">刷新列表</button>
+          </div>
+          <div id="activeRoomsList" class="rooms-list-box">
+            <div class="empty-hint">正在搜索局域网房间...</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label">输入 4 位房间号加入 / 观战</label>
+          <div class="room-join-row">
+            <input id="inpRoomCode" class="wood-input" type="text" inputmode="numeric" maxlength="4" placeholder="例如 5286" />
+            <button id="btnJoinRoom" class="ghost-wood-btn compact-w" type="button">加入房间</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">跳跃规则</label>
+        <div class="segmented-grid cols-2" id="segJumpRule">
+          <button type="button" class="seg-option active" data-value="standard"><strong>标准短跳</strong><small>紧邻跨跳 · 经典原味</small></button>
+          <button type="button" class="seg-option" data-value="long"><strong>中式长跳飞跃</strong><small>对称空跳 · 畅快连飞</small></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">跳跃动画节奏</label>
+        <div class="segmented-grid cols-2" id="segSpeed">
+          <button type="button" class="seg-option active" data-value="normal"><strong>舒缓雅致</strong></button>
+          <button type="button" class="seg-option" data-value="fast"><strong>疾风快节奏</strong></button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnStartMatch" class="cta-cinnabar-btn" type="button">开局跳棋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：规则速览 -->
+  <div id="modalRules" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-scroll-card">
+      <div class="modal-header">
+        <span class="seal-mini">规制</span>
+        <h2>中国跳棋规则速览</h2>
+        <button id="btnCloseRules" class="modal-close" type="button">&times;</button>
+      </div>
+      <ul class="rules-list">
+        <li><strong>获胜目标</strong>：率先将己方全部 <strong>10 颗弹珠</strong> 移入正对面（对角）三角大本营者夺魁！</li>
+        <li><strong>相邻移步</strong>：每次可将一颗弹珠沿六边形网格线移动 1 格至相邻空孔（移步后本回合结束）。</li>
+        <li><strong>搭桥连跳</strong>：可跳过任意颜色（己方或敌方）的弹珠落入其后的空孔，且在同一回合内只要能继续跨跳，即可不限次数连续跳跃！</li>
+        <li><strong>中式长跳（可选）</strong>：在「设席」中开启后，可沿任意直线对称跨越空位——前方有几格空位，跳过支点弹珠后便落于后方同样格数的空位（中间无阻挡），亦可连续组合跨跳。</li>
+        <li><strong>触控提示</strong>：点击己方弹珠后，绿色圆环为相邻移步，金色圆环为跨跳/连跳落点，点击目标孔即刻自动沿最短路径飞跃过去。</li>
+      </ul>
+      <div class="modal-footer">
+        <button id="btnDoneRules" class="cta-cinnabar-btn" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：弹珠样式画廊 -->
+  <div id="modalPieces" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-scroll-card pieces-modal-card">
+      <div class="modal-header">
+        <span class="seal-mini">雅器</span>
+        <h2>琉璃弹珠样式画廊</h2>
+        <button id="btnClosePieces" class="modal-close" type="button">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">一键雅致套装</label>
+        <div id="marblePresetsGrid" class="preset-chip-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">应用对象（六方同款或分别定制）</label>
+        <div class="segmented-grid cols-7 piece-target-tabs" id="segPieceTarget">
+          <button type="button" class="seg-option active" data-value="all"><strong>全盘</strong></button>
+          <button type="button" class="seg-option" data-value="0"><strong>红</strong></button>
+          <button type="button" class="seg-option" data-value="1"><strong>黄</strong></button>
+          <button type="button" class="seg-option" data-value="2"><strong>紫</strong></button>
+          <button type="button" class="seg-option" data-value="3"><strong>蓝</strong></button>
+          <button type="button" class="seg-option" data-value="4"><strong>绿</strong></button>
+          <button type="button" class="seg-option" data-value="5"><strong>粉</strong></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label">选择弹珠材质（8 款）</label>
+        <div id="marbleStyleGrid" class="piece-style-grid"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnDonePieces" class="cta-cinnabar-btn" type="button">应用样式</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：终局胜利 -->
+  <div id="modalResult" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-scroll-card result-card">
+      <span class="result-seal">六星夺魁</span>
+      <h2 id="resultTitle" class="result-headline">朱砂红 获胜</h2>
+      <p id="resultSubtitle" class="result-detail">十珠归巢，满盘生辉</p>
+      <div id="resultXpReward" class="xp-reward-pill hidden">+35 段位积分</div>
+      <div class="modal-footer">
+        <button id="btnResultRematch" class="cta-cinnabar-btn" type="button">再来一局</button>
+        <button id="btnResultSetup" class="ghost-wood-btn" type="button">调整阵营</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
